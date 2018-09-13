@@ -4,7 +4,8 @@ Dependencies:
 *  django
 *  zmq 
 *  paramiko 
-*  django-guardian 
+*  django-guardian
+*  django-widget-tweaks 
 *  zc.lockfile
 *  redis
 *  sqlite3
