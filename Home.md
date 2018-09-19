@@ -2,6 +2,8 @@ Welcome to the ECS wiki!
 
 Dependencies:
 *  django
+*  django-channels
+*  channels_redis
 *  zmq 
 *  paramiko 
 *  django-guardian
