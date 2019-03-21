@@ -11,7 +11,7 @@
 *  sqlite3
 ## ECA and Webserver
 The Experiment-Control-Agent(ECA) is the highest process on the ECS hierarchie and controlls the entire Experiment. It manages a set Partition-Control-Agents(PCA) and the database for configurations and detector partition-assignments. It provides a user interface via a webserver and the django framework.
-The ECA runs a subprocess of the Webserver. Settings like options or ports for the ECA and Webserver can be found in ``Django/ECS_GUI/ECS_GUI/settings.py``.
+The ECA runs as a subprocess of the Webserver. Settings like options or ports for the ECA and Webserver can be found in ``Django/ECS_GUI/ECS_GUI/settings.py``.
 
 Django includes a lightweight webserver for debugging purposes it can be run via ``python3 Django/ECS_GUI/manage.py runserver``.
 
@@ -20,7 +20,7 @@ For non-debugging usage the django webserver should not be used, instead the App
 ## Deploying on apache2 with ssl encryption:
 * copy Project to e.g. /var/www/ECS
 * create a SSL Certificate e.g. ``/etc/apache2/ssl/crt/apache.crt`` and a Key e.g. ``/etc/apache2/ssl/key/apache.key``
-* create file /etc/apache2/sites-available/ECS.conf and add something like this:
+* create a file /etc/apache2/sites-available/ECS.conf and add something like this:
 ```
 <VirtualHost *:80>
         #redirect all HTTP requests to HTTPS
@@ -87,6 +87,7 @@ For non-debugging usage the django webserver should not be used, instead the App
 The Partition-Control-Agent(PCA) manages a Partition of detectors and global subsystems.
 Basic settings for the PCA can be found in the ``init.cfg`` file.
 The PCA manages a global state for the partition in a finite state machine. The graph for the FSM is generated over the ``PCAStatemachine.csv`` file. Changes to the PCA state machine will most likely require in the ``states.py`` file which (for the most part) assigns the states of the csv to python variables. Furthermore a state machine change will likely require changes to the function ``checkGlobalState`` (probably more) in ``PCA.py``.
+
 The PCA client can be startet by typing ``./PCA.py <pca id>`` while replacing ``<pca id>`` with the actual partition name.
 
 ## Client Agents
