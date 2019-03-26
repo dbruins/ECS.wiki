@@ -14,7 +14,7 @@ Click on adduser, type in a name and password and click on continue editing. At 
 * GUI | ecsmodel | can take control: to allow the user to take control of the ecs
 
 # Index Page
-![index picture](/Django/ECS_GUI/Screenshots/index.png)
+![index screenshot picture](https://raw.githubusercontent.com/dbruins/ECS/master/Django/ECS_GUI/Screenshots/index.png "screenshot of index page")
 After the login the user is redirected to the index page. At the index page all partitions and subsystem states are listed.
 
 With a click on the icon in the right left corner one can logout or take control of a partition or the ecs. If another user is currently in control of a partition or the ecs it will be displayed there.
@@ -23,7 +23,7 @@ The left frame shows the navigation bar. Only elements for which the user has th
 
 At the buttom all log messages from PCAs and ECS are shown
 # PCA Page
-![index picture](/Django/ECS_GUI/Screenshots/index.png)
+![PCA screenshot picture](https://raw.githubusercontent.com/dbruins/ECS/master/Django/ECS_GUI/Screenshots/pca.png "screenshot of PCA page")
 At the pca page user can see the current status of the partition and control (if he or her has the rights to do so).
 
 The control buttons at the bottom are only shown if the user has the control right. Buttons for actions which are unavailable in the current PCA state are deactivated.
@@ -49,7 +49,7 @@ If an error occurs during the detector movement the state before the movement wi
 Action pages for partitions are deleting and adding of partitions. Both actions work basically the same as for detectors. Like with detector actions the user also needs the ECS control to perform these actions.
 
 # Configuration Activities
-![index picture](/Django/ECS_GUI/Screenshots/conf.png)
+![config edit screenshot picture](https://raw.githubusercontent.com/dbruins/ECS/master/Django/ECS_GUI/Screenshots/conf.png "screenshot of config edit page")
 Configuration actions include creating/editing/deleting new subsystem configuration and global configuration tags.
 
 The user can create new configurations for subsystems. An old configurations can be selected for edit or an entirely new one can be created. A subsystem configuration tag includes a set parameters with assigned values.
