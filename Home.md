@@ -91,7 +91,7 @@ The PCA manages a global state for the partition in a finite state machine. The 
 The PCA client can be startet by typing ``./PCA.py <pca id>`` while replacing ``<pca id>`` with the actual partition name.
 
 ## Client Agents
-Client Agents are the interface to actual experiment subssytems like detectors. There is a separation between  detectors which belong to exactly one partition and global systems like the DCS which belong to all partitions.
+Client Agents are the interface to the actual experiment subssytems like detectors. There is a separation between  detectors which belong to exactly one partition and global systems like the DCS which belong to all partitions.
 Basic settings for subsystem controller can be found in ``subsystem.cfg``.
 Each subsystem has it's own state machine. These FSMs are again provided in csv files. Again changes to these will most likely also require changes to ``states.py`` and ``DetectorController.py`` or ``GlobalSystemClient.py``.
 
