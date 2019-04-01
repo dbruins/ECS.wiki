@@ -92,6 +92,8 @@ The PCA manages a global state for the partition in a finite state machine. The 
 
 The PCA client can be startet by typing ``./PCA.py <pca id>`` while replacing ``<pca id>`` with the actual partition name.
 
+The PCA client can also be started automatically by the ECA be setting ``START_CLIENTS = True`` in the ``Django/ECS_GUI/ECS_GUI/settings.py`` file. The ECA then tries to start the clients over ssh. It is required that the user who runs the ECA can login into the target node without entering his/her password.
+
 ## Client Agents
 Client Agents are the interface to the actual experiment subssytems like detectors. There is a separation between  detectors which belong to exactly one partition and global systems like the DCS which belong to all partitions.
 Basic settings for subsystem controller can be found in ``subsystem.cfg``.
@@ -102,5 +104,15 @@ Detectors can be startet by ``./DetectorController.py -s <startState> -c <startC
 Global Systems can be startet by ``./GlobalSystem.py -s <startState> -o <startConfig> <System (TFC,DCS,QA,FLES or all)>``
 
 The options startState and startConfig should only be used for debugging the controller should get the actual state from the subsystem itself .
+
+## starting scripts
+There are several start scripts for the ECS.
+* The script ``demo.sh`` starts a set demo detector dummys. 
+* ``start.sh <number of detectors>`` starts n detectors with ascending numeric ids.
+* ``startSlurm.sh <number of detectors>`` starts n detectors,a test PCA and Global Systems in an SLURM cluster. It executes the scripts ``pca_and_globalSystem_start.sh`` and ``detectorStart.sh`` on the SLURM nodes
+
+The python script ``Django/ECS_GUI/createTestPCA.py`` can be used to quickly create a test partition with a large number of detectors, which run distributed in a SLURM cluster.
+
+
 
 
